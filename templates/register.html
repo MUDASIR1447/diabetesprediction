@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom styles -->
+    <style>
+        body {
+                background-color: #f8d7da;
+                font-family: Arial, sans-serif;
+                margin: 0;
+                padding: 0;
+                background-image: url('/static/img2.jpg'); /* Adjust the path to your image */
+                background-size: 100%; /* Zoom effect */
+                background-position: center;
+            }
+
+        .container {
+            max-width: 400px;
+            margin: 100px auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        .container h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #007bff;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-control {
+            height: 50px;
+            font-size: 16px;
+            border-radius: 25px;
+            padding: 0 20px;
+        }
+        .btn-register {
+            width: 100%;
+            height: 50px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            font-size: 18px;
+            transition: background-color 0.3s;
+        }
+        .btn-register:hover {
+            background-color: #0056b3;
+        }
+        .form-check-label {
+            font-size: 14px;
+        }
+        .form-check-input {
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2> Registration</h2>
+        <form action="/register" method="POST">
+            <div class="form-group">
+                <input type="text" class="form-control" name="username" placeholder="Enter username" required>
+            </div>
+            <div class="form-group">
+                <input type="password" class="form-control" name="password" placeholder="Enter password" required>
+            </div>
+            <button type="submit" class="btn btn-register">Register</button>
+        </form>
+        <div class="text-center mt-4">
+            <p class="mb-0">Already have an account? <a href="/login">Login</a></p>
+        </div>
+    </div>
+</body>
+</html>

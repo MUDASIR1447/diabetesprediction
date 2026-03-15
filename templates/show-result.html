@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <style>
+        body,
+        html {
+            height: 100%;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f8d7da; /* light red background */
+        }
+
+        .prediction-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            text-align: center;
+            gap: 20px;
+        }
+
+        h2 {
+            color: #721c24;
+            margin: 0;
+        }
+
+        .prediction-result {
+            background: #f2b3b8; /* slightly darker shade of red */
+            padding: 15px;
+            border-radius: 8px;
+            width: 300px; /* adjust width as needed */
+            border: 2px solid #721c24;
+        }
+
+        .btn {
+            background-color: #dc3545; /* darker red */
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            text-decoration: none; /* Remove underline */
+        }
+
+        .btn:hover {
+            background-color: #c82333; /* lighter shade of red on hover */
+        }
+
+        .btn-measures {
+            display: none; /* Hide the button by default */
+        }
+    </style>
+</head>
+<body>
+    <div class="prediction-container">
+        <h2>Prediction Result</h2>
+        <div class="prediction-result">{{ result }}</div>
+        <a href="/measures" class="btn btn-measures">Measures to Take</a>
+        <a href="/" class="btn">Back to Home</a>
+    </div>
+
+    <script>
+        // JavaScript to show the "Measures to Take" button if the prediction result indicates high risk
+        document.addEventListener("DOMContentLoaded", function() {
+            var predictionResult = "{{ result }}";
+            if (predictionResult.includes("HIGH Risk")) {
+                document.querySelector(".btn-measures").style.display = "inline-block";
+            }
+        });
+    </script>
+</body>
+</html>

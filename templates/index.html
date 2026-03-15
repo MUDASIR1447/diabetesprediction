@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Prediction</title>
+    <style>
+        body,
+        html {
+            height: 100%;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-image: url('/static/img4.jpg'); /* Adjust the path to your image */
+            background-size: 100%;
+            background-position: center;
+        }
+
+        .form-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+        }
+
+        form {
+            background: rgba(242, 179, 184, 0.8); /* Semi-transparent background color */
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px; /* space between form items */
+        }
+
+        label {
+            color: #721c24; /* dark red tone for text */
+            font-weight: bold;
+        }
+
+        input {
+            padding: 8px;
+            border: 2px solid #721c24;
+            border-radius: 4px;
+        }
+
+        button {
+            background-color: #c82333; /* darker red */
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #a71d2a;
+        }
+
+        #title {
+            position: absolute;
+            top: 25%;
+            left: 60px;
+            width: 10%;
+            font-weight: 900;
+        }
+
+        .logout {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #dc3545; /* darker red button color */
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 20px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .logout:hover {
+            background-color: #c82333; /* lighter shade of red on hover */
+        }
+    </style>
+</head>
+<body>
+  <a href="/logout" class="logout">Logout</a>
+    <h1 id="title">ENHANCED DIABETES RISK ASSESMENT TOOL</h1>
+    <div class="form-container">
+        <form action="/predict" method="post">
+            <label for="Glucose">Glucose</label>
+            <input type="text" id="Glucose" name="Glucose" />
+
+            <label for="BloodPressure">Blood Pressure</label>
+            <input type="text" id="BloodPressure" name="BloodPressure" />
+
+            <label for="SkinThickness">Skin Thickness</label>
+            <input type="text" id="SkinThickness" name="SkinThickness" />
+
+            <label for="Insulin">Insulin</label>
+            <input type="text" id="Insulin" name="Insulin" />
+
+            <label for="BMI">BMI</label>
+            <input type="text" id="BMI" name="BMI" />
+
+            <label for="DiabetesPedigreeFunction">Diabetes Pedigree Function</label>
+            <input
+                type="text"
+                id="DiabetesPedigreeFunction"
+                name="DiabetesPedigreeFunction"
+            />
+
+            <label for="Age">Age</label>
+            <input type="text" id="Age" name="Age" />
+
+            <button type="submit">SUBMIT</button>
+        </form>
+    </div>
+</body>
+</html>
